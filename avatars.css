@@ -1,0 +1,139 @@
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.3);
+    border: 4px solid #fff;
+    overflow: hidden;
+}
+
+.avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    animation: bounce 0.6s ease;
+}
+
+.avatar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 50%);
+    z-index: 1;
+}
+
+.girl1 {
+    background: linear-gradient(135deg, #ffb3d9, #ffd6cc);
+}
+
+.girl1::after {
+    content: '👧🏻';
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    z-index: 2;
+}
+
+.girl2 {
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+}
+
+.girl2::after {
+    content: '👩🏻';
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    z-index: 2;
+}
+
+.girl2::before {
+    content: '👓';
+    font-size: 25px;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.girl3 {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+}
+
+.girl3::after {
+    content: '👩🏻';
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    z-index: 2;
+}
+
+.girl4 {
+    background: linear-gradient(135deg, #d299c2, #fef9d7);
+}
+
+.girl4::after {
+    content: '👩🏻';
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    z-index: 2;
+}
+
+.girl4::before {
+    content: '👓';
+    font-size: 25px;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.boy1 {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+}
+
+.boy1::after {
+    content: '👱🏻';
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    z-index: 2;
+}
+
+.boy2 {
+    background: linear-gradient(135deg, #ffd3a5, #fd9853);
+}
+
+.boy2::after {
+    content: '🧔🏻';
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2)) hue-rotate(15deg) brightness(1.1);
+    z-index: 2;
+}

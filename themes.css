@@ -1,0 +1,49 @@
+/* Temas personalizables */
+.dark-theme {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #ffffff;
+}
+
+.dark-theme body {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: var(--text-primary);
+}
+
+.dark-theme .container {
+    background: rgba(45, 45, 45, 0.95);
+}
+
+.amazon-theme body {
+    background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+}
+
+.amazon-theme .form-section {
+    background: linear-gradient(135deg, #ff9900 0%, #ffb84d 100%);
+}
+
+.theme-selector {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: rgba(255,255,255,0.9);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.theme-btn {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.theme-btn.default { background: linear-gradient(45deg, #667eea, #764ba2); color: white; }
+.theme-btn.dark { background: #2d2d2d; color: white; }
+.theme-btn.amazon { background: #ff9900; color: white; }

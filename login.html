@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .user-option {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .user-option:hover {
+            transform: scale(1.05);
+        }
+        .admin { background: linear-gradient(45deg, #FF6B6B, #FF8E53); }
+        .editor { background: linear-gradient(45deg, #4ECDC4, #44A08D); }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>🔐 Acceso al Sistema</h1>
+        
+        <form id="loginForm">
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="username" placeholder="Usuario" required style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #ddd; margin-bottom: 10px;">
+                <input type="password" id="password" placeholder="Contraseña" required style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #ddd;">
+            </div>
+            
+            <button type="submit" style="width: 100%; padding: 15px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer;">
+                🚀 Iniciar Sesión
+            </button>
+        </form>
+        
+
+    </div>
+
+    <script>
+        const users = {
+            'adroc': { password: 'adrocguay', role: 'admin', name: 'Administrador' },
+            'itzari': { password: 'itzarimolona', role: 'editor', name: 'Itziar' }
+        };
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.toLowerCase();
+            const password = document.getElementById('password').value;
+            
+            if (users[username] && users[username].password === password) {
+                localStorage.setItem('userRole', users[username].role);
+                localStorage.setItem('userName', users[username].name);
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                if (users[username].role === 'admin') {
+                    window.location.href = 'admin_panel.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                alert('❌ Usuario o contraseña incorrectos');
+                document.getElementById('password').value = '';
+            }
+        });
+    </script>
+</body>
+</html>

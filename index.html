@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="avatars.css">
+    <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Inventario</h1>
+        
+        <div class="team-section">
+            <h2>Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="avatar girl2"></div>
+                    <span>Raquel</span>
+                </div>
+                <div class="team-member">
+                    <div class="avatar girl1"></div>
+                    <span>Itziar</span>
+                </div>
+                <div class="team-member">
+                    <div class="avatar boy1"></div>
+                    <span>Adrian R.</span>
+                </div>
+                <div class="team-member">
+                    <div class="avatar girl3"></div>
+                    <span>Eva</span>
+                </div>
+                <div class="team-member">
+                    <div class="avatar girl4"></div>
+                    <span>Rocio</span>
+                </div>
+                <div class="team-member">
+                    <div class="avatar boy2"></div>
+                    <span>Adrian G.</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h2>Agregar Producto</h2>
+            <form id="productForm">
+                <input type="text" id="productName" placeholder="Nombre del producto" required>
+                <input type="number" id="productQuantity" placeholder="Cantidad" required>
+                <input type="number" id="productPrice" placeholder="Precio" step="0.01" required>
+                <button type="submit">Agregar</button>
+            </form>
+        </div>
+
+        <div class="inventory-section">
+            <h2>Inventario Actual</h2>
+            <div class="filters-bar">
+                <input type="text" id="searchInput" placeholder="Buscar producto...">
+                <select id="categoryFilter">
+                    <option value="">Todas las categorías</option>
+                    <option value="tools">Herramientas</option>
+                    <option value="tapes">Cintas</option>
+                    <option value="batteries">Baterías</option>
+                    <option value="cleaning">Limpieza</option>
+                    <option value="bags">Bolsas</option>
+                    <option value="connectors">Conectores</option>
+                    <option value="office">Oficina</option>
+                </select>
+                <select id="assigneeFilter">
+                    <option value="">Todos los responsables</option>
+                    <option value="Itziar">Itziar</option>
+                    <option value="Raquel">Raquel</option>
+                    <option value="Eva">Eva</option>
+                    <option value="Adrian R.">Adrian R.</option>
+                    <option value="Rocio">Rocio</option>
+                    <option value="Adrian G.">Adrian G.</option>
+                </select>
+                <select id="locationFilter">
+                    <option value="">Todas las ubicaciones</option>
+                    <option value="Decom Cabinet">Decom Cabinet</option>
+                    <option value="Almacén Principal">Almacén Principal</option>
+                </select>
+            </div>
+            <table id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Responsable</th>
+                        <th>Ubicación</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryBody">
+                </tbody>
+            </table>
+            <div class="summary">
+                <p>Total de productos: <span id="totalProducts">0</span></p>
+                <p>Valor total: $<span id="totalValue">0.00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Verificar si el usuario está logueado
+        // if (!localStorage.getItem('isLoggedIn')) {
+        //     window.location.href = 'login.html';
+        // }
+        
+        // Mostrar usuario actual
+        const userName = localStorage.getItem('userName');
+        if (userName) {
+            document.querySelector('h1').innerHTML += ` <span style="font-size: 0.6em; color: #666;">- ${userName}</span>`;
+        }
+    </script>
+
+    
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    
+
+    
+
+
+
+    
+    <!-- Selector de temas -->
+    <div class="theme-selector">
+        <h4>🎨 Temas</h4>
+        <button class="theme-btn default" onclick="setTheme('default')">Por defecto</button>
+        <button class="theme-btn dark" onclick="setTheme('dark')">Oscuro</button>
+        <button class="theme-btn amazon" onclick="setTheme('amazon')">Amazon</button>
+    </div>
+    
+    <!-- Navegación mejorada -->
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000;">
+        <a href="dashboard.html" style="background: #4CAF50; color: white; padding: 10px 15px; border-radius: 25px; text-decoration: none; margin: 5px; display: inline-block;">📊 Dashboard</a>
+        <button onclick="exportExcel()" style="background: #FF9800; color: white; padding: 10px 15px; border-radius: 25px; border: none; margin: 5px; cursor: pointer;">📤 Excel</button>
+        <button onclick="exportJSON()" style="background: #9C27B0; color: white; padding: 10px 15px; border-radius: 25px; border: none; margin: 5px; cursor: pointer;">📄 JSON</button>
+    </div>
+    
+    <script>
+        function setTheme(theme) {
+            document.body.className = theme === 'default' ? '' : theme + '-theme';
+            localStorage.setItem('selectedTheme', theme);
+        }
+        
+        // Cargar tema guardado
+        const savedTheme = localStorage.getItem('selectedTheme');
+        if (savedTheme && savedTheme !== 'default') {
+            document.body.className = savedTheme + '-theme';
+        }
+    </script>
+    
+    <!-- Peak Bot -->
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="peak-avatar-placeholder">🧡</div>
+            <h3>Peccy Bot 🧡</h3>
+            <button id="toggleChat" class="toggle-btn">💬</button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar-placeholder">🧡</div>
+                <div class="message-content">
+                    ¡Hola! Soy Peccy, el muñeco naranja de Amazon 🧡<br>
+                    ¡Tu asistente cómico de inventario! 📦
+                </div>
+            </div>
+        </div>
+        
+        <div class="peccy-decoration">
+            <div class="peccy-emoji">🧡</div>
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Escribe algo...">
+            <button id="sendBtn">📤</button>
+        </div>
+    </div>
+    
+    <link rel="stylesheet" href="peccy.css">
+    <script src="peccy.js"></script>
+</body>
+</html>
